@@ -940,7 +940,7 @@ html[data-intro-seen="true"] .welcome-screen {
 .text-link {
   display: inline-flex;
   align-items: center;
-  color: var(--green);
+  color: var(--orange);
   font-size: 0.88rem;
   font-weight: 800;
   gap: 8px;
