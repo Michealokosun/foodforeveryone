@@ -1,43 +1,68 @@
 import type { Metadata } from "next";
-import { AccountDashboard } from "@/components/account-dashboard";
+import { SubscriptionDashboard } from "@/components/subscription-dashboard";
 import { requireUser } from "@/lib/auth-guard";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: "Your account",
-  description: "Manage your Food For Everyone profile and delivery addresses.",
+  description: "View your Food For Everyone subscription and next Moi Moi delivery.",
 };
 
 export const instant = false;
 
 export default async function AccountPage() {
   const session = await requireUser();
-  const addresses = await prisma.deliveryAddress.findMany({
-    where: { userId: session.user.id },
-    select: {
-      id: true,
-      addressLine1: true,
-      addressLine2: true,
-      city: true,
-      state: true,
-      postalCode: true,
-      landmark: true,
-      isDefault: true,
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Lagos",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const dateValues = Object.fromEntries(
+    dateParts.map(({ type, value }) => [type, value]),
+  );
+  const today = new Date(
+    `${dateValues.year}-${dateValues.month}-${dateValues.day}T00:00:00.000Z`,
+  );
+  const subscription = await prisma.subscription.findFirst({
+    where: {
+      userId: session.user.id,
+      status: "ACTIVE",
+      endDate: { gte: today },
     },
-    orderBy: [{ isDefault: "desc" }, { createdAt: "asc" }],
+    include: {
+      deliveries: {
+        where: { status: "SCHEDULED", scheduledFor: { gte: today } },
+        orderBy: { scheduledFor: "asc" },
+        take: 1,
+      },
+    },
+    orderBy: [{ startDate: "desc" }, { createdAt: "desc" }],
   });
 
   return (
-    <AccountDashboard
-      addresses={addresses}
-      profile={{
-        name: session.user.name,
-        email: session.user.email,
-        phone: session.user.phone,
-        institution: session.user.institution,
-        department: session.user.department,
-        role: session.user.role,
-      }}
+    <SubscriptionDashboard
+      name={session.user.name}
+      role={session.user.role}
+      subscription={subscription ? {
+        id: subscription.id,
+        planName: subscription.planName,
+        duration: subscription.duration,
+        startDate: subscription.startDate,
+        endDate: subscription.endDate,
+        amountKobo: subscription.amountKobo,
+        totalQuantity: subscription.totalQuantity,
+        deliveredCount: await prisma.delivery.count({
+          where: {
+            subscriptionId: subscription.id,
+            status: "DELIVERED",
+          },
+        }),
+        nextDelivery: subscription.deliveries[0]?.scheduledFor ?? null,
+        deliveryAddressLine1: subscription.deliveryAddressLine1,
+        deliveryCity: subscription.deliveryCity,
+        deliveryState: subscription.deliveryState,
+      } : null}
     />
   );
 }

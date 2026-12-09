@@ -7,6 +7,7 @@ import { AddressManager, type DeliveryAddressView } from "@/components/address-m
 import { authClient } from "@/lib/auth-client";
 import type { UserRole } from "@/lib/auth-roles";
 import { profileSchema } from "@/lib/validation/auth";
+import Image from "next/image";
 
 export type AccountProfile = {
   name: string;
@@ -19,9 +20,11 @@ export type AccountProfile = {
 
 export function AccountDashboard({
   addresses,
+  checkoutAddressRequired = false,
   profile,
 }: {
   addresses: DeliveryAddressView[];
+  checkoutAddressRequired?: boolean;
   profile: AccountProfile;
 }) {
   const router = useRouter();
@@ -86,8 +89,10 @@ export function AccountDashboard({
     <main className="account-page account-page--dashboard" id="main-content">
       <div className="account-dashboard">
         <header className="account-dashboard__header">
-          <div>
-            <p className="eyebrow">Food For Everyone account</p>
+          <div className="account-dashboard__link">
+            <Link className="eyebrow" href="/account">
+             <span><Image src="/arrow-left-svgrepo-com.svg" alt="Dashboard" width={20} height={20} /></span> <p className="eyebrow-text">Back to dashboard</p>
+            </Link>
             <h1>Your profile</h1>
             <p>Manage your details and where your Moi Moi should be delivered.</p>
           </div>
@@ -112,6 +117,12 @@ export function AccountDashboard({
             </p>
           )}
         </header>
+
+        {checkoutAddressRequired && (
+          <p className="auth-form__message" role="status">
+            Add a delivery address to continue with your subscription checkout.
+          </p>
+        )}
 
         <section aria-labelledby="profile-details-heading" className="profile-section">
           <div className="profile-section__heading">

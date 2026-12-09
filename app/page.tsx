@@ -28,6 +28,8 @@ const planImages: Record<string, string> = {
   "three-weekly": "/productimage2.webp",
 };
 
+export const instant = false;
+
 export default async function Home() {
   const session = await requireUser()
   return (

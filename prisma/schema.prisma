@@ -7,6 +7,31 @@ datasource db {
   provider = "postgresql"
 }
 
+enum SubscriptionDuration {
+  monthly
+  session
+}
+
+enum SubscriptionStatus {
+  PENDING_PAYMENT
+  ACTIVE
+  COMPLETED
+  EXPIRED
+  PAYMENT_FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+enum DeliveryStatus {
+  SCHEDULED
+  DELIVERED
+  CANCELLED
+}
+
 model User {
   id                String            @id
   name              String
@@ -22,6 +47,7 @@ model User {
   sessions          Session[]
   accounts          Account[]
   deliveryAddresses DeliveryAddress[]
+  subscriptions     Subscription[]
 }
 
 model Session {
@@ -84,4 +110,64 @@ model DeliveryAddress {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model Subscription {
+  id                         String               @id @default(cuid())
+  userId                     String
+  planId                     String
+  planName                   String
+  duration                   SubscriptionDuration
+  status                     SubscriptionStatus   @default(PENDING_PAYMENT)
+  weeklyQuantity             Int
+  totalQuantity              Int
+  amountKobo                 Int
+  deliveryWeekdays           Int[]
+  requestedFirstDeliveryDate DateTime             @db.Date
+  deliveryAddressLine1       String
+  deliveryAddressLine2       String?
+  deliveryCity               String
+  deliveryState              String
+  deliveryPostalCode         String?
+  deliveryLandmark           String?
+  startDate                  DateTime?            @db.Date
+  endDate                    DateTime?            @db.Date
+  createdAt                  DateTime             @default(now())
+  updatedAt                  DateTime             @updatedAt
+  user                       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments                   Payment[]
+  deliveries                 Delivery[]
+
+  @@index([userId, status])
+  @@index([status, endDate])
+}
+
+model Payment {
+  id                    String        @id @default(cuid())
+  subscriptionId        String
+  reference             String        @unique
+  provider              String        @default("paystack")
+  amountKobo            Int
+  currency              String        @default("NGN")
+  status                PaymentStatus @default(PENDING)
+  gatewayTransactionId  String?       @unique
+  paidAt                DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  subscription          Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([subscriptionId, status])
+}
+
+model Delivery {
+  id             String        @id @default(cuid())
+  subscriptionId String
+  scheduledFor   DateTime      @db.Date
+  status         DeliveryStatus @default(SCHEDULED)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  subscription   Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriptionId, scheduledFor])
+  @@index([scheduledFor, status])
 }

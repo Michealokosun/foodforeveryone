@@ -16,6 +16,7 @@ type AuthFormMode = "login" | "register" | "forgot-password" | "reset-password";
 type AuthFormProps = {
   mode: AuthFormMode;
   passwordReset?: boolean;
+  redirectTo?: string;
   resetToken?: string;
 };
 
@@ -60,6 +61,7 @@ function Field({
 export function AuthForm({
   mode,
   passwordReset = false,
+  redirectTo = "/account",
   resetToken,
 }: AuthFormProps) {
   const router = useRouter();
@@ -70,6 +72,9 @@ export function AuthForm({
   const isLogin = mode === "login";
   const isRegister = mode === "register";
   const isForgotPassword = mode === "forgot-password";
+  const checkoutQuery = redirectTo.startsWith("/checkout?")
+    ? redirectTo.slice("/checkout".length)
+    : "";
   const title = {
     login: "Welcome back",
     register: "Create your account",
@@ -102,14 +107,14 @@ export function AuthForm({
 
         const result = await authClient.signIn.email({
           ...parsed.data,
-          callbackURL: "/account",
+          callbackURL: redirectTo,
         });
         if (result.error) {
           setErrorMessage("We couldn’t sign you in with those details.");
           return;
         }
 
-        router.replace("/account");
+        router.replace(redirectTo);
         router.refresh();
         return;
       }
@@ -128,7 +133,7 @@ export function AuthForm({
           phone: parsed.data.phone,
           institution: parsed.data.institution,
           department: parsed.data.department,
-          callbackURL: "/account",
+          callbackURL: redirectTo,
         });
         if (result.error) {
           setErrorMessage(
@@ -137,7 +142,7 @@ export function AuthForm({
           return;
         }
 
-        router.replace("/account");
+        router.replace(redirectTo);
         router.refresh();
         return;
       }
@@ -276,13 +281,13 @@ export function AuthForm({
               <Link className="text-link" href="/forgot-password">
                 Forgot your password?
               </Link>
-              <Link className="text-link" href="/register">
+              <Link className="text-link" href={`/register${checkoutQuery}`}>
                 New here? Create an account
               </Link>
             </>
           )}
           {isRegister && (
-            <Link className="text-link" href="/login">
+            <Link className="text-link" href={`/login${checkoutQuery}`}>
               Already have an account? Sign in
             </Link>
           )}

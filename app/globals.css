@@ -409,6 +409,35 @@ html[data-intro-seen="true"] .welcome-screen {
   gap: 20px;
 }
 
+.site-header__account {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e0e3d8;
+  border-radius: 50%;
+  color: var(--green);
+}
+
+.site-header__account svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.site-header__account:hover {
+  background: var(--green-pale);
+}
+
+.site-header__account--mobile {
+  display: none;
+}
+
 .mobile-nav {
   display: none;
 }
@@ -1780,6 +1809,258 @@ html[data-intro-seen="true"] .welcome-screen {
   gap: 10px;
 }
 
+.subscription-card,
+.subscription-empty,
+.checkout-card {
+  border: 1px solid #e5e6dc;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.subscription-card {
+  padding: clamp(22px, 4vw, 36px);
+}
+
+.subscription-card__topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.subscription-card__topline h2,
+.subscription-empty h2,
+.checkout-card__plan h2 {
+  margin: 0;
+  color: var(--green-deep);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.045em;
+}
+
+.subscription-card__status {
+  border-radius: 30px;
+  background: var(--green-soft);
+  padding: 7px 12px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.subscription-card__next {
+  display: grid;
+  margin: 25px 0;
+  border-radius: 12px;
+  background: var(--green-pale);
+  padding: 20px;
+  gap: 5px;
+}
+
+.subscription-card__next p,
+.subscription-card__details p {
+  margin: 0;
+}
+
+.subscription-card__next p,
+.subscription-card__details span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.subscription-card__next strong {
+  color: var(--green-deep);
+  font-size: 1.3rem;
+}
+
+.subscription-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.subscription-card__details p {
+  display: grid;
+  gap: 5px;
+}
+
+.subscription-card__details strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.subscription-empty {
+  display: grid;
+  justify-items: center;
+  padding: clamp(30px, 7vw, 64px) 24px;
+  text-align: center;
+}
+
+.subscription-empty__icon {
+  margin-bottom: 16px;
+  font-size: 2rem;
+}
+
+.subscription-empty h2 {
+  margin-top: 5px;
+}
+
+.subscription-empty > p:not(.eyebrow) {
+  max-width: 440px;
+  margin: 12px 0 22px;
+  color: var(--muted);
+}
+
+.checkout-page {
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.checkout-page__header {
+  margin-bottom: 24px;
+}
+
+.checkout-page__header h1 {
+  margin: 0;
+  color: var(--green-deep);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.06em;
+}
+
+.checkout-page__header > p:last-child,
+.checkout-card__plan p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.checkout-card {
+  padding: clamp(18px, 4vw, 30px);
+}
+
+.checkout-card__plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  gap: 18px;
+}
+
+.checkout-card__plan .eyebrow {
+  margin-bottom: 7px;
+}
+
+.checkout-card__plan > strong {
+  color: var(--green-deep);
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.checkout-form,
+.checkout-form__section {
+  display: grid;
+  gap: 17px;
+}
+
+.checkout-form__section {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.checkout-form__section legend {
+  padding: 0 6px;
+  color: var(--green-deep);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.checkout-form__section > p {
+  margin: -5px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.checkout-weekdays {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.checkout-weekdays__day {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  gap: 7px;
+}
+
+.checkout-weekdays__day input,
+.checkout-address input {
+  accent-color: var(--green);
+}
+
+.checkout-form__hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.checkout-addresses {
+  display: grid;
+  gap: 9px;
+}
+
+.checkout-address {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  gap: 10px;
+}
+
+.checkout-address strong {
+  color: var(--green-deep);
+}
+
+.checkout-form__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.84rem;
+  gap: 15px;
+}
+
+.checkout-form__summary strong {
+  color: var(--green-deep);
+  font-size: 1.15rem;
+}
+
+.checkout-form__submit {
+  width: 100%;
+}
+
+.checkout-page__back {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.checkout-page__back .text-link {
+  color: var(--orange);
+}
+
 .profile-section {
   margin-top: 22px;
   border: 1px solid #e5e6dc;
@@ -2048,6 +2329,14 @@ html[data-intro-seen="true"] .welcome-screen {
   .desktop-nav,
   .site-header__actions {
     display: none;
+  }
+
+  .site-header__account--mobile {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .mobile-nav {
@@ -2452,6 +2741,14 @@ html[data-intro-seen="true"] .welcome-screen {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .subscription-card__details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-weekdays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .address-card {
     padding: 14px;
   }
@@ -2520,3 +2817,17 @@ html[data-intro-seen="true"] .welcome-screen {
     opacity: 1;
   }
 }
+
+
+.account-dashboard__link .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+
+   .eyebrow-text {
+    margin: 0;
+    color: var(--orange);
+  }
+}
+

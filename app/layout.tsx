@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { WelcomeGate } from "@/components/welcome-gate";
 import { SiteFooter } from "@/components/site-footer";
@@ -25,27 +25,19 @@ export const metadata: Metadata = {
     "Freshly made, hygienic Moi Moi delivered to students and staff around Your UNiversity and Benin City.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const instant = false;
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const cookieStore = await cookies();
+  const introSeen =
+    cookieStore.get("foodForEveryoneIntroSeen")?.value === "true";
+
   return (
     <html
       lang="en"
-      suppressHydrationWarning
+      data-intro-seen={introSeen ? "true" : undefined}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <Script id="welcome-state" strategy="beforeInteractive">
-          {`const cookieSeen = document.cookie.split("; ").includes("foodForEveryoneIntroSeen=true");
-          try {
-            if (localStorage.getItem("food-for-everyone-intro-seen") === "true" || cookieSeen) {
-              document.documentElement.dataset.introSeen = "true";
-            }
-          } catch {
-            if (cookieSeen) {
-              document.documentElement.dataset.introSeen = "true";
-            }
-          }`}
-        </Script>
-      </head>
       <body className="min-h-full flex flex-col">
         <WelcomeGate>
           <a className="skip-link" href="#main-content">

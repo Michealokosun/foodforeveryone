@@ -12,12 +12,8 @@ export function WelcomeGate({ children }: WelcomeGateProps) {
   const router = useRouter();
 
   function getStarted() {
-    try {
-      window.localStorage.setItem("food-for-everyone-intro-seen", "true");
-    } catch {
-      document.cookie =
-        "foodForEveryoneIntroSeen=true; Max-Age=31536000; Path=/; SameSite=Lax";
-    }
+    document.cookie =
+      "foodForEveryoneIntroSeen=true; Max-Age=31536000; Path=/; SameSite=Lax";
     document.documentElement.dataset.introSeen = "true";
     router.replace("/");
   }

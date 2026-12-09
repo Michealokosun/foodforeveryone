@@ -92,7 +92,7 @@ export async function saveAddress(
     return { error: "That address is no longer available on your account." };
   }
 
-  revalidatePath("/account");
+  revalidatePath("/account/profile");
   return { success: "Address saved." };
 }
 
@@ -145,6 +145,6 @@ export async function deleteAddress(
     return { error: "That address is no longer available on your account." };
   }
 
-  revalidatePath("/account");
+  revalidatePath("/account/profile");
   return { success: "Address removed." };
 }
