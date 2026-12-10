@@ -1,3 +1,52 @@
+export async function sendSubscriptionRequestReceivedEmail(
+  input: {
+    name: string;
+    email: string;
+    planName: string;
+    reference: string;
+  },
+  dependencies: {
+    apiKey: string;
+    from: string;
+    fetcher?: typeof fetch;
+  },
+) {
+  if (!dependencies.apiKey || !dependencies.from) {
+    throw new Error("RESEND_API_KEY and AUTH_EMAIL_FROM are required for subscription request emails.");
+  }
+
+  const response = await (dependencies.fetcher ?? fetch)(
+    "https://api.resend.com/emails",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${dependencies.apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: dependencies.from,
+        to: [input.email],
+        subject: "We received your Food For Everyone subscription request",
+        text: [
+          `Hello ${input.name},`,
+          "",
+          `We received your subscription request for ${input.planName}.`,
+          `Reference: ${input.reference}`,
+          "",
+          "Your request is pending review. Our team will check your payment and get back to you as quickly as possible.",
+          "While you wait, please send your payment receipt to us on WhatsApp if you have not already.",
+          "",
+          "Thank you for choosing Food For Everyone.",
+        ].join("\n"),
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Subscription request email delivery failed with status ${response.status}.`);
+  }
+}
+
 export async function sendSubscriptionActivatedEmail(
   input: {
     name: string;

@@ -79,7 +79,7 @@ function Field({
 export function AuthForm({
   mode,
   passwordReset = false,
-  redirectTo = "/account",
+  redirectTo = "/account/",
   resetToken,
 }: AuthFormProps) {
   const router = useRouter();

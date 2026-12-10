@@ -48,6 +48,7 @@ test("manual payment request saves server-priced plan details and builds a Whats
   assert.equal(store.created.addressId, "address-1");
   assert.equal(store.created.checkout.duration, "monthly");
   assert.equal(result.subscriptionId, "subscription-1");
+  assert.equal(result.planName, "2 Moi Moi weekly");
 
   const whatsappUrl = new URL(result.whatsappUrl);
   assert.equal(whatsappUrl.pathname, "/2348012345678");

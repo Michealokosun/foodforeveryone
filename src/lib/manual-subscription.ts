@@ -117,6 +117,7 @@ export async function createManualSubscriptionRequest(input: {
   return {
     subscriptionId: created.subscriptionId,
     reference: created.reference,
+    planName: checkout.planName,
     whatsappUrl: whatsappUrl.toString(),
   };
 }

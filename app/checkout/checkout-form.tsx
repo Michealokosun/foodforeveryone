@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useActionState,
   useEffect,
@@ -49,24 +50,16 @@ export function CheckoutForm({
     accountNumber: string;
   } | null;
 }) {
+  const router = useRouter();
   const [state, formAction, pending] = useActionState(submitManualPayment, initialState);
   const [step, setStep] = useState<CheckoutStep>("schedule");
   const [stepError, setStepError] = useState("");
   const paymentDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const whatsappUrl = state.whatsappUrl;
-    if (!whatsappUrl) return;
-
-    if (paymentDialogRef.current?.open) {
+    if (state.whatsappUrl && paymentDialogRef.current?.open) {
       paymentDialogRef.current.close();
     }
-
-    const redirectTimer = window.setTimeout(() => {
-      window.location.assign(whatsappUrl);
-    }, 1800);
-
-    return () => window.clearTimeout(redirectTimer);
   }, [state.whatsappUrl]);
 
   function advanceToPayment(event: FormEvent<HTMLFormElement>) {
@@ -79,6 +72,9 @@ export function CheckoutForm({
     if (selectedWeekdays.length !== weeklyQuantity) {
       setStepError(`Choose exactly ${weeklyQuantity} delivery day${weeklyQuantity === 1 ? "" : "s"}.`);
       return;
+    }
+    if(state.whatsappUrl){
+      
     }
 
     const firstDeliveryDate = formData.get("firstDeliveryDate");
@@ -100,6 +96,8 @@ export function CheckoutForm({
     setStep("payment");
     paymentDialogRef.current?.showModal();
   }
+
+  
 
   return (
     <>
@@ -253,13 +251,22 @@ export function CheckoutForm({
           <p className="eyebrow">Payment submitted</p>
           <h2 id="manual-payment-confirmation-title">Your subscription will be reviewed shortly</h2>
           <p>
-            Your request {state.reference && <strong>({state.reference})</strong>} is saved as pending. You’ll be redirected to WhatsApp now; please attach your transfer receipt in the chat.
+            Your request {state.reference && <strong>({state.reference})</strong>} is saved as pending.{" "}
+            Continue to WhatsApp in a new tab to attach your transfer receipt. This page will take you to your account.
           </p>
+          {state.warning && (
+            <p className="auth-form__message auth-form__message--error" role="alert">
+              {state.warning}
+            </p>
+          )}
           <a
             className="button button--orange"
             href={state.whatsappUrl}
-            rel="noreferrer"
+            rel="noopener noreferrer"
             target="_blank"
+            onClick={() => {
+              router.replace("/account");
+            }}
           >
             Continue to WhatsApp
           </a>

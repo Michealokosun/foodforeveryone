@@ -5,9 +5,11 @@ import { getManualPaymentConfig } from "@/lib/manual-payment-config";
 import { createManualSubscriptionRequest, ManualSubscriptionRequestError } from "@/lib/manual-subscription";
 import { manualSubscriptionStore } from "@/lib/manual-subscription-store";
 import { SubscriptionCheckoutError } from "@/lib/subscription-checkout";
+import { sendSubscriptionRequestReceivedEmail } from "@/lib/subscription-email";
 
 export type CheckoutActionState = {
   error?: string;
+  warning?: string;
   whatsappUrl?: string;
   reference?: string;
 };
@@ -57,9 +59,30 @@ export async function submitManualPayment(
       store: manualSubscriptionStore,
     });
 
+    let warning: string | undefined;
+    try {
+      await sendSubscriptionRequestReceivedEmail(
+        {
+          name: session.user.name,
+          email: session.user.email,
+          planName: request.planName,
+          reference: request.reference,
+        },
+        {
+          apiKey: process.env.RESEND_API_KEY ?? "",
+          from: process.env.AUTH_EMAIL_FROM ?? "",
+        },
+      );
+    } catch (error) {
+      console.error("[checkout] Subscription request confirmation email failed.", error);
+      warning =
+        "Your request was saved, but we couldn’t send the confirmation email. Please use WhatsApp to contact us while we review your payment.";
+    }
+
     return {
       whatsappUrl: request.whatsappUrl,
       reference: request.reference,
+      warning,
     };
   } catch (error) {
     if (

@@ -38,9 +38,14 @@ export default async function AdminPaymentsPage() {
           <div>
             <p className="eyebrow">Payments</p>
             <h1>Transfer reviews</h1>
-            <p>Verify each transfer in WhatsApp before activating its subscription.</p>
+            <p>
+              Verify each transfer in WhatsApp before activating its
+              subscription.
+            </p>
           </div>
-          <span className="admin-count-badge">{subscriptions.length} awaiting review</span>
+          <span className="admin-count-badge">
+            {subscriptions.length} awaiting review
+          </span>
         </header>
 
         {subscriptions.length === 0 ? (
@@ -64,18 +69,71 @@ export default async function AdminPaymentsPage() {
                     <strong>{formatNaira(subscription.amountKobo)}</strong>
                   </div>
                   <dl className="admin-review-card__details">
-                    <div><dt>Customer</dt><dd>{subscription.user.name}</dd></div>
-                    <div><dt>Email</dt><dd>{subscription.user.email}</dd></div>
-                    <div><dt>Phone</dt><dd>{subscription.user.phone}</dd></div>
-                    <div><dt>Payment reference</dt><dd>{payment.reference}</dd></div>
-                    <div><dt>Duration</dt><dd>{subscription.duration === "monthly" ? "Calendar month" : "Academic session (9 months)"}</dd></div>
-                    <div><dt>First requested delivery</dt><dd>{subscription.requestedFirstDeliveryDate.toISOString().slice(0, 10)}</dd></div>
-                    <div><dt>Delivery days</dt><dd>{subscription.deliveryWeekdays.map((day) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day]).join(", ")}</dd></div>
-                    <div><dt>Delivery address</dt><dd>{subscription.deliveryAddressLine1}, {subscription.deliveryCity}, {subscription.deliveryState}</dd></div>
-                    <div><dt>Submitted</dt><dd>{payment.createdAt.toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</dd></div>
+                    <div>
+                      <dt>Customer</dt>
+                      <dd>{subscription.user.name}</dd>
+                    </div>
+                    <div>
+                      <dt>Email</dt>
+                      <dd>{subscription.user.email}</dd>
+                    </div>
+                    <div>
+                      <dt>Phone</dt>
+                      <dd>{subscription.user.phone}</dd>
+                    </div>
+                    <div>
+                      <dt>Payment reference</dt>
+                      <dd>{payment.reference}</dd>
+                    </div>
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>
+                        {subscription.duration === "monthly"
+                          ? "Calendar month"
+                          : "Academic session (9 months)"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>First requested delivery</dt>
+                      <dd>
+                        {subscription.requestedFirstDeliveryDate
+                          .toISOString()
+                          .slice(0, 10)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Delivery days</dt>
+                      <dd>
+                        {subscription.deliveryWeekdays
+                          .map(
+                            (day) =>
+                              ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][
+                                day
+                              ],
+                          )
+                          .join(", ")}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Delivery address</dt>
+                      <dd>
+                        {subscription.deliveryAddressLine1},{" "}
+                        {subscription.deliveryCity},{" "}
+                        {subscription.deliveryState}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Submitted</dt>
+                      <dd>
+                        {payment.createdAt.toLocaleString("en-NG", {
+                          timeZone: "Africa/Lagos",
+                        })}
+                      </dd>
+                    </div>
                   </dl>
                   <p className="admin-review-card__receipt-note">
-                    Check that the WhatsApp receipt matches the amount and reference before approving.
+                    Check that the WhatsApp receipt matches the amount and
+                    reference before approving.
                   </p>
                   <ApprovalForm reference={payment.reference} />
                 </article>
