@@ -100,7 +100,9 @@ export function AuthForm({
     setErrorMessage("");
     setStatusMessage("");
 
-    const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const values = Object.fromEntries(
+      new FormData(event.currentTarget).entries(),
+    );
 
     try {
       setPending(true);
@@ -108,7 +110,9 @@ export function AuthForm({
       if (isLogin) {
         const parsed = signInSchema.safeParse(values);
         if (!parsed.success) {
-          setErrorMessage(parsed.error.issues[0]?.message ?? "Check your details.");
+          setErrorMessage(
+            parsed.error.issues[0]?.message ?? "Check your details.",
+          );
           return;
         }
 
@@ -129,7 +133,9 @@ export function AuthForm({
       if (isRegister) {
         const parsed = signUpSchema.safeParse(values);
         if (!parsed.success) {
-          setErrorMessage(parsed.error.issues[0]?.message ?? "Check your details.");
+          setErrorMessage(
+            parsed.error.issues[0]?.message ?? "Check your details.",
+          );
           return;
         }
 
@@ -155,7 +161,9 @@ export function AuthForm({
       if (isForgotPassword) {
         const parsed = resetRequestSchema.safeParse(values);
         if (!parsed.success) {
-          setErrorMessage(parsed.error.issues[0]?.message ?? "Enter a valid email.");
+          setErrorMessage(
+            parsed.error.issues[0]?.message ?? "Enter a valid email.",
+          );
           return;
         }
 
@@ -164,7 +172,9 @@ export function AuthForm({
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (result.error) {
-          setErrorMessage("We couldn’t send the reset request. Please try again.");
+          setErrorMessage(
+            "We couldn’t send the reset request. Please try again.",
+          );
           return;
         }
 
@@ -175,13 +185,17 @@ export function AuthForm({
       }
 
       if (!resetToken) {
-        setErrorMessage("This reset link is invalid or expired. Request a new one.");
+        setErrorMessage(
+          "This reset link is invalid or expired. Request a new one.",
+        );
         return;
       }
 
       const parsed = resetPasswordSchema.safeParse(values);
       if (!parsed.success) {
-        setErrorMessage(parsed.error.issues[0]?.message ?? "Check your password.");
+        setErrorMessage(
+          parsed.error.issues[0]?.message ?? "Check your password.",
+        );
         return;
       }
 
@@ -190,7 +204,9 @@ export function AuthForm({
         token: resetToken,
       });
       if (result.error) {
-        setErrorMessage("This reset link is invalid or expired. Request a new one.");
+        setErrorMessage(
+          "This reset link is invalid or expired. Request a new one.",
+        );
         return;
       }
 
@@ -218,35 +234,113 @@ export function AuthForm({
           <div className="auth-form__fields">
             {isLogin && (
               <>
-                <Field autoComplete="email" id="login-email" label="Email" name="email" type="email" />
-                <Field autoComplete="current-password" id="login-password" label="Password" name="password" type="password" minLength={8} maxLength={128} />
+                <Field
+                  autoComplete="email"
+                  id="login-email"
+                  label="Email"
+                  name="email"
+                  type="email"
+                />
+                <Field
+                  autoComplete="current-password"
+                  id="login-password"
+                  label="Password"
+                  name="password"
+                  type="password"
+                  minLength={8}
+                  maxLength={128}
+                />
               </>
             )}
 
             {isRegister && (
               <>
-                <Field autoComplete="name" id="register-name" label="Full name" name="name" maxLength={100} minLength={2} />
-                <Field autoComplete="email" id="register-email" label="Email" name="email" type="email" maxLength={254} />
-                <Field autoComplete="tel" id="register-phone" label="Phone number" name="phone" type="tel" maxLength={24} minLength={7} />
-                <Field autoComplete="new-password" id="register-password" label="Password" name="password" type="password" minLength={8} maxLength={128} />
-                <Field autoComplete="new-password" id="register-confirm-password" label="Confirm password" name="confirmPassword" type="password" minLength={8} maxLength={128} />
+                <Field
+                  autoComplete="name"
+                  id="register-name"
+                  label="Full name"
+                  name="name"
+                  maxLength={100}
+                  minLength={2}
+                />
+                <Field
+                  autoComplete="email"
+                  id="register-email"
+                  label="Email"
+                  name="email"
+                  type="email"
+                  maxLength={254}
+                />
+                <Field
+                  autoComplete="tel"
+                  id="register-phone"
+                  label="WhatsApp number"
+                  name="phone"
+                  type="tel"
+                  maxLength={24}
+                  minLength={7}
+                />
+                <Field
+                  autoComplete="new-password"
+                  id="register-password"
+                  label="Password"
+                  name="password"
+                  type="password"
+                  minLength={8}
+                  maxLength={128}
+                />
+                <Field
+                  autoComplete="new-password"
+                  id="register-confirm-password"
+                  label="Confirm password"
+                  name="confirmPassword"
+                  type="password"
+                  minLength={8}
+                  maxLength={128}
+                />
               </>
             )}
 
             {isForgotPassword && (
-              <Field autoComplete="email" id="reset-request-email" label="Email" name="email" type="email" maxLength={254} />
+              <Field
+                autoComplete="email"
+                id="reset-request-email"
+                label="Email"
+                name="email"
+                type="email"
+                maxLength={254}
+              />
             )}
 
             {mode === "reset-password" && (
               <>
-                <Field autoComplete="new-password" id="reset-new-password" label="New password" name="password" type="password" minLength={8} maxLength={128} />
-                <Field autoComplete="new-password" id="reset-confirm-password" label="Confirm new password" name="confirmPassword" type="password" minLength={8} maxLength={128} />
+                <Field
+                  autoComplete="new-password"
+                  id="reset-new-password"
+                  label="New password"
+                  name="password"
+                  type="password"
+                  minLength={8}
+                  maxLength={128}
+                />
+                <Field
+                  autoComplete="new-password"
+                  id="reset-confirm-password"
+                  label="Confirm new password"
+                  name="confirmPassword"
+                  type="password"
+                  minLength={8}
+                  maxLength={128}
+                />
               </>
             )}
           </div>
 
           {errorMessage && (
-            <p className="auth-form__message auth-form__message--error" role="alert">
+            <p
+              className="auth-form__message auth-form__message--error"
+              role="alert"
+            >
               {errorMessage}
             </p>
           )}
@@ -278,7 +372,8 @@ export function AuthForm({
             <>
               {passwordReset && (
                 <p className="auth-form__message" role="status">
-                  Your password has been updated. Sign in with your new password.
+                  Your password has been updated. Sign in with your new
+                  password.
                 </p>
               )}
               <Link className="text-link" href="/forgot-password">
