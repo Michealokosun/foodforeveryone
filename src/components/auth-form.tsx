@@ -138,8 +138,6 @@ export function AuthForm({
           email: parsed.data.email,
           password: parsed.data.password,
           phone: parsed.data.phone,
-          institution: parsed.data.institution,
-          department: parsed.data.department,
           callbackURL: redirectTo,
         });
         if (result.error) {
@@ -230,8 +228,6 @@ export function AuthForm({
                 <Field autoComplete="name" id="register-name" label="Full name" name="name" maxLength={100} minLength={2} />
                 <Field autoComplete="email" id="register-email" label="Email" name="email" type="email" maxLength={254} />
                 <Field autoComplete="tel" id="register-phone" label="Phone number" name="phone" type="tel" maxLength={24} minLength={7} />
-                <Field autoComplete="organization" id="register-institution" label="Institution" name="institution" maxLength={120} minLength={2} />
-                <Field autoComplete="organization-title" id="register-department" label="Department" name="department" maxLength={120} minLength={2} />
                 <Field autoComplete="new-password" id="register-password" label="Password" name="password" type="password" minLength={8} maxLength={128} />
                 <Field autoComplete="new-password" id="register-confirm-password" label="Confirm password" name="confirmPassword" type="password" minLength={8} maxLength={128} />
               </>

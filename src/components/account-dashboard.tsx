@@ -163,27 +163,23 @@ export function AccountDashboard({
                 />
               </label>
               <label className="auth-form__field">
-                <span>Institution<span aria-hidden="true" className="required-marker">*</span></span>
+                <span>Institution (optional)</span>
                 <input
                   autoComplete="organization"
                   className="auth-form__input"
                   defaultValue={profile.institution}
                   maxLength={120}
-                  minLength={2}
                   name="institution"
-                  required
                 />
               </label>
               <label className="auth-form__field">
-                <span>Department<span aria-hidden="true" className="required-marker">*</span></span>
+                <span>Department (optional)</span>
                 <input
                   autoComplete="organization-title"
                   className="auth-form__input"
                   defaultValue={profile.department}
                   maxLength={120}
-                  minLength={2}
                   name="department"
-                  required
                 />
               </label>
             </div>

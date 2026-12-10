@@ -39,8 +39,8 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
         name: session.user.name,
         email: session.user.email,
         phone: session.user.phone,
-        institution: session.user.institution,
-        department: session.user.department,
+        institution: session.user.institution ?? "",
+        department: session.user.department ?? "",
         role: session.user.role,
       }}
     />

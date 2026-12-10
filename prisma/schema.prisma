@@ -41,8 +41,8 @@ model User {
   image             String?
   role              String            @default("customer")
   phone             String
-  institution       String
-  department        String
+  institution       String?
+  department        String?
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
   sessions          Session[]

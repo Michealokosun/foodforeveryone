@@ -75,7 +75,7 @@ export default async function AdminUsersPage() {
                       <span>{customer.email}</span>
                     </td>
                     <td>{customer.phone}</td>
-                    <td>{customer.institution}</td>
+                    <td>{customer.institution || "—"}</td>
                     <td>{customer.subscriptions.length}</td>
                     <td>{formatDate(customer.createdAt)}</td>
                   </tr>

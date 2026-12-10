@@ -3,8 +3,7 @@ import { z } from "zod";
 const emailSchema = z.string().trim().email().max(254);
 const passwordSchema = z.string().min(8).max(128);
 const phoneSchema = z.string().trim().min(7).max(24);
-const institutionSchema = z.string().trim().min(2).max(120);
-const departmentSchema = z.string().trim().min(2).max(120);
+const optionalProfileFieldSchema = z.string().trim().max(120).optional();
 
 export const signInSchema = z.object({
   email: emailSchema,
@@ -22,8 +21,6 @@ export const signUpSchema = z
     password: passwordSchema,
     confirmPassword: passwordSchema,
     phone: phoneSchema,
-    institution: institutionSchema,
-    department: departmentSchema,
   })
   .refine((value) => value.password === value.confirmPassword, {
     message: "Passwords do not match.",
@@ -33,8 +30,8 @@ export const signUpSchema = z
 export const profileSchema = z.object({
   name: z.string().trim().min(2).max(100),
   phone: phoneSchema,
-  institution: institutionSchema,
-  department: departmentSchema,
+  institution: optionalProfileFieldSchema,
+  department: optionalProfileFieldSchema,
 });
 
 export const resetPasswordSchema = z

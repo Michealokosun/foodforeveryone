@@ -1,0 +1,3 @@
+ALTER TABLE "User"
+  ALTER COLUMN "institution" DROP NOT NULL,
+  ALTER COLUMN "department" DROP NOT NULL;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addressSchema, signUpSchema } from "./auth.ts";
+import { addressSchema, profileSchema, signUpSchema } from "./auth.ts";
 
 test("registration rejects mismatched passwords", () => {
   const result = signUpSchema.safeParse({
@@ -9,11 +9,32 @@ test("registration rejects mismatched passwords", () => {
     password: "student-password",
     confirmPassword: "different-password",
     phone: "+2348012345678",
-    institution: "University of Benin",
-    department: "Computer Science",
   });
 
   assert.equal(result.success, false);
+});
+
+test("registration accepts an account without institution or department", () => {
+  const result = signUpSchema.safeParse({
+    name: "Ada Student",
+    email: "ada@example.com",
+    password: "student-password",
+    confirmPassword: "student-password",
+    phone: "+2348012345678",
+  });
+
+  assert.equal(result.success, true);
+});
+
+test("profile accepts blank institution and department", () => {
+  const result = profileSchema.safeParse({
+    name: "Ada Student",
+    phone: "+2348012345678",
+    institution: "",
+    department: "",
+  });
+
+  assert.equal(result.success, true);
 });
 
 test("address validation accepts a complete delivery address", () => {

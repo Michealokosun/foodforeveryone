@@ -75,13 +75,13 @@ export const auth = betterAuth({
       },
       institution: {
         type: "string",
-        required: true,
-        validator: { input: z.string().trim().min(2).max(120) },
+        required: false,
+        validator: { input: z.string().trim().max(120) },
       },
       department: {
         type: "string",
-        required: true,
-        validator: { input: z.string().trim().min(2).max(120) },
+        required: false,
+        validator: { input: z.string().trim().max(120) },
       },
     },
   },
