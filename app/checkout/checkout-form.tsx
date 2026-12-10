@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useState, type FormEvent } from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { submitManualPayment, type CheckoutActionState } from "./actions";
 import type { DeliveryAddressView } from "@/components/address-manager";
 import { formatNaira, type PlanDuration } from "@/lib/plans";
@@ -46,10 +52,15 @@ export function CheckoutForm({
   const [state, formAction, pending] = useActionState(submitManualPayment, initialState);
   const [step, setStep] = useState<CheckoutStep>("schedule");
   const [stepError, setStepError] = useState("");
+  const paymentDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const whatsappUrl = state.whatsappUrl;
     if (!whatsappUrl) return;
+
+    if (paymentDialogRef.current?.open) {
+      paymentDialogRef.current.close();
+    }
 
     const redirectTimer = window.setTimeout(() => {
       window.location.assign(whatsappUrl);
@@ -87,6 +98,7 @@ export function CheckoutForm({
     }
 
     setStep("payment");
+    paymentDialogRef.current?.showModal();
   }
 
   return (
@@ -156,11 +168,6 @@ export function CheckoutForm({
         </Link>
       </fieldset>
 
-      {state.error && (
-        <p className="auth-form__message auth-form__message--error" role="alert">
-          {state.error}
-        </p>
-      )}
       {stepError && (
         <p className="auth-form__message auth-form__message--error" role="alert">
           {stepError}
@@ -177,50 +184,65 @@ export function CheckoutForm({
         </p>
       )}
 
-      {step === "payment" && paymentDetails && (
-        <section aria-labelledby="manual-payment-details" className="manual-payment-details">
-          <div>
-            <p className="eyebrow">Bank transfer</p>
-            <h2 id="manual-payment-details">Send payment to this account</h2>
-            <p>Use your name and subscription reference as the transfer description if your bank allows it.</p>
-          </div>
-          <dl>
-            <div><dt>Bank</dt><dd>{paymentDetails.bankName}</dd></div>
-            <div><dt>Account name</dt><dd>{paymentDetails.accountName}</dd></div>
-            <div><dt>Account number</dt><dd>{paymentDetails.accountNumber}</dd></div>
-            <div><dt>Amount</dt><dd>{formatNaira(amountKobo)}</dd></div>
-          </dl>
-          <p className="manual-payment-details__note">
-            After transferring, select “I have sent the money”. Your subscription remains pending until we verify the transfer. You’ll be taken to WhatsApp to share your receipt.
-          </p>
-        </section>
+      {paymentDetails && (
+        <dialog
+          aria-labelledby="manual-payment-details-title"
+          className="manual-payment-dialog"
+          onClose={() => setStep("schedule")}
+          ref={paymentDialogRef}
+        >
+          <section aria-labelledby="manual-payment-details-title" className="manual-payment-details">
+            <div>
+              <p className="eyebrow">Bank transfer</p>
+              <h2 id="manual-payment-details-title">Send payment to this account</h2>
+              <p>Use your name and subscription reference as the transfer description if your bank allows it.</p>
+            </div>
+            <dl>
+              <div><dt>Bank</dt><dd>{paymentDetails.bankName}</dd></div>
+              <div><dt>Account name</dt><dd>{paymentDetails.accountName}</dd></div>
+              <div><dt>Account number</dt><dd>{paymentDetails.accountNumber}</dd></div>
+              <div><dt>Amount</dt><dd>{formatNaira(amountKobo)}</dd></div>
+            </dl>
+            <p className="manual-payment-details__note">
+              After transferring, select “I have sent the money”. Your subscription remains pending until we verify the transfer. You’ll be taken to WhatsApp to share your receipt.
+            </p>
+            {state.error && (
+              <p className="auth-form__message auth-form__message--error" role="alert">
+                {state.error}
+              </p>
+            )}
+            <div className="manual-payment-dialog__actions">
+              <button
+                className="button button--outline"
+                disabled={pending}
+                onClick={() => paymentDialogRef.current?.close()}
+                type="button"
+              >
+                Back to delivery details
+              </button>
+              <button
+                className="button button--orange"
+                disabled={pending}
+                type="submit"
+              >
+                {pending ? "Saving your request…" : "I have sent the money"}
+              </button>
+            </div>
+          </section>
+        </dialog>
       )}
 
       <div className="checkout-form__buttons">
-        {step === "payment" && (
-          <button
-            className="button button--outline"
-            disabled={pending}
-            onClick={() => setStep("schedule")}
-            type="button"
-          >
-            Back to delivery details
-          </button>
-        )}
         <button
           className="button button--orange checkout-form__submit"
           disabled={pending || !paymentDetails}
           type="submit"
         >
-          {pending
-            ? "Saving your request…"
-            : step === "schedule"
-              ? "Proceed to payment"
-              : "I have sent the money"}
+          Proceed to payment
         </button>
       </div>
     </form>
-    {state.whatsappUrl && (
+    {state.whatsappUrl && step !== "payment" && (
       <div className="manual-payment-modal">
         <section
           aria-labelledby="manual-payment-confirmation-title"

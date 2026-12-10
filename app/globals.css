@@ -2123,6 +2123,41 @@ html[data-intro-seen="true"] .welcome-screen {
   font-weight: 750;
 }
 
+.manual-payment-dialog {
+  width: min(600px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  padding: 0;
+}
+
+.manual-payment-dialog::backdrop {
+  background: rgb(16 35 25 / 62%);
+  backdrop-filter: blur(2px);
+}
+
+.manual-payment-dialog .manual-payment-details {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.manual-payment-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.manual-payment-dialog__actions button {
+  flex: 1 1 190px;
+}
+
 .manual-payment-modal {
   position: fixed;
   z-index: 60;
