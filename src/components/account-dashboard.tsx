@@ -134,7 +134,7 @@ export function AccountDashboard({
           <form className="auth-form" onSubmit={saveProfile}>
             <div className="auth-form__fields account-profile__fields">
               <label className="auth-form__field">
-                <span>Full name</span>
+                <span>Full name<span aria-hidden="true" className="required-marker">*</span></span>
                 <input
                   autoComplete="name"
                   className="auth-form__input"
@@ -150,7 +150,7 @@ export function AccountDashboard({
                 <input className="auth-form__input" disabled value={profile.email} />
               </label>
               <label className="auth-form__field">
-                <span>Phone number</span>
+                <span>Phone number<span aria-hidden="true" className="required-marker">*</span></span>
                 <input
                   autoComplete="tel"
                   className="auth-form__input"
@@ -163,7 +163,7 @@ export function AccountDashboard({
                 />
               </label>
               <label className="auth-form__field">
-                <span>Institution</span>
+                <span>Institution<span aria-hidden="true" className="required-marker">*</span></span>
                 <input
                   autoComplete="organization"
                   className="auth-form__input"
@@ -175,7 +175,7 @@ export function AccountDashboard({
                 />
               </label>
               <label className="auth-form__field">
-                <span>Department</span>
+                <span>Department<span aria-hidden="true" className="required-marker">*</span></span>
                 <input
                   autoComplete="organization-title"
                   className="auth-form__input"

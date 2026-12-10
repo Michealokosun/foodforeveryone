@@ -25,7 +25,7 @@ function AddressFields({ address }: { address?: DeliveryAddressView }) {
     <>
       {address && <input name="id" type="hidden" value={address.id} />}
       <label className="auth-form__field">
-        <span>Address line 1</span>
+        <span>Address line 1<span aria-hidden="true" className="required-marker">*</span></span>
         <input
           className="auth-form__input"
           defaultValue={address?.addressLine1}
@@ -46,7 +46,7 @@ function AddressFields({ address }: { address?: DeliveryAddressView }) {
       </label>
       <div className="address-form__row">
         <label className="auth-form__field">
-          <span>City</span>
+          <span>City<span aria-hidden="true" className="required-marker">*</span></span>
           <input
             className="auth-form__input"
             defaultValue={address?.city}
@@ -57,7 +57,7 @@ function AddressFields({ address }: { address?: DeliveryAddressView }) {
           />
         </label>
         <label className="auth-form__field">
-          <span>State</span>
+          <span>State<span aria-hidden="true" className="required-marker">*</span></span>
           <input
             className="auth-form__input"
             defaultValue={address?.state ?? "Edo"}

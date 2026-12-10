@@ -47,7 +47,10 @@ export function CheckoutForm({
       <input name="duration" type="hidden" value={duration} />
 
       <fieldset className="checkout-form__section">
-        <legend>Choose {weeklyQuantity} delivery day{weeklyQuantity === 1 ? "" : "s"}</legend>
+        <legend>
+          Choose {weeklyQuantity} delivery day{weeklyQuantity === 1 ? "" : "s"}
+          <span aria-hidden="true" className="required-marker">*</span>
+        </legend>
         <p>Select the days of the week you want each delivery.</p>
         <div className="checkout-weekdays">
           {weekdays.map((day, index) => (
@@ -60,7 +63,7 @@ export function CheckoutForm({
       </fieldset>
 
       <label className="auth-form__field">
-        <span>First delivery date</span>
+        <span>First delivery date<span aria-hidden="true" className="required-marker">*</span></span>
         <input
           className="auth-form__input"
           max={firstDateMax}
@@ -70,12 +73,15 @@ export function CheckoutForm({
           type="date"
         />
         <span className="checkout-form__hint">
-          Choose a date on one of your selected days, within the next seven days.
+          Choose a date From the your selected days you selected above.
         </span>
       </label>
 
       <fieldset className="checkout-form__section">
-        <legend>Delivery address</legend>
+        <legend>
+          Delivery address
+          <span aria-hidden="true" className="required-marker">*</span>
+        </legend>
         <div className="checkout-addresses">
           {addressList.map((address) => (
             <label className="checkout-address" key={address.id}>

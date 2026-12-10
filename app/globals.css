@@ -1725,6 +1725,12 @@ html[data-intro-seen="true"] .welcome-screen {
   gap: 7px;
 }
 
+.required-marker {
+  margin-left: 3px;
+  color: var(--orange-dark);
+  font-weight: 800;
+}
+
 .auth-form__input {
   width: 100%;
   min-height: 46px;

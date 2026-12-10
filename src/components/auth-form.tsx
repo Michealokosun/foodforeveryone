@@ -43,7 +43,14 @@ function Field({
 }: FieldProps) {
   return (
     <label className="auth-form__field" htmlFor={id}>
-      <span>{label}</span>
+      <span>
+        {label}
+        {required && (
+          <span aria-hidden="true" className="required-marker">
+            *
+          </span>
+        )}
+      </span>
       <input
         autoComplete={autoComplete}
         className="auth-form__input"
@@ -137,7 +144,7 @@ export function AuthForm({
         });
         if (result.error) {
           setErrorMessage(
-            `We couldn’t create your account. Try signing in or use another email. ${result.error.message}`,
+            `We couldn’t create your account. Try signing in or use another email. ${result.error}`,
           );
           return;
         }
