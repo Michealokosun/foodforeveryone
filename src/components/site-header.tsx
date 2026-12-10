@@ -10,6 +10,7 @@ const navigation = [
   { href: "/faqs", label: "Help" },
 ];
 
+
 function NavigationLinks() {
   return navigation.map(({ href, label }) => (
     <Link href={href} key={href}>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   },
   description:
     "Freshly made, hygienic Moi Moi delivered to students and staff around Your UNiversity and Benin City.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export const instant = false;
