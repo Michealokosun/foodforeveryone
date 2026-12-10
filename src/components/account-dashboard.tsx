@@ -150,14 +150,16 @@ export function AccountDashboard({
                 <input className="auth-form__input" disabled value={profile.email} />
               </label>
               <label className="auth-form__field">
-                <span>Phone number<span aria-hidden="true" className="required-marker">*</span></span>
+                <span>Phone number (11 digits)<span aria-hidden="true" className="required-marker">*</span></span>
                 <input
                   autoComplete="tel"
                   className="auth-form__input"
                   defaultValue={profile.phone}
-                  maxLength={24}
-                  minLength={7}
+                  inputMode="numeric"
+                  maxLength={11}
+                  minLength={11}
                   name="phone"
+                  pattern="[0-9]{11}"
                   required
                   type="tel"
                 />

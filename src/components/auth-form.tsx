@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent, type HTMLInputTypeAttribute } from "react";
+import {
+  useState,
+  type FormEvent,
+  type HTMLInputTypeAttribute,
+  type InputHTMLAttributes,
+} from "react";
 import { authClient } from "@/lib/auth-client";
 import {
   resetPasswordSchema,
@@ -23,10 +28,12 @@ type AuthFormProps = {
 type FieldProps = {
   autoComplete: string;
   id: string;
+  inputMode?: InputHTMLAttributes<HTMLInputElement>["inputMode"];
   label: string;
   maxLength?: number;
   minLength?: number;
   name: string;
+  pattern?: string;
   required?: boolean;
   type?: HTMLInputTypeAttribute;
 };
@@ -34,10 +41,12 @@ type FieldProps = {
 function Field({
   autoComplete,
   id,
+  inputMode,
   label,
   maxLength,
   minLength,
   name,
+  pattern,
   required = true,
   type = "text",
 }: FieldProps) {
@@ -55,9 +64,11 @@ function Field({
         autoComplete={autoComplete}
         className="auth-form__input"
         id={id}
+        inputMode={inputMode}
         maxLength={maxLength}
         minLength={minLength}
         name={name}
+        pattern={pattern}
         required={required}
         type={type}
       />
@@ -119,9 +130,14 @@ export function AuthForm({
         const result = await authClient.signIn.email({
           ...parsed.data,
           callbackURL: redirectTo,
+        },{
+          onError: (ctx) => {
+            setErrorMessage(
+              `We couldn’t sign you in.${ctx.error.message}`,
+            );
+          }
         });
         if (result.error) {
-          setErrorMessage("We couldn’t sign you in with those details.");
           return;
         }
 
@@ -145,11 +161,14 @@ export function AuthForm({
           password: parsed.data.password,
           phone: parsed.data.phone,
           callbackURL: redirectTo,
+        }, {
+          onError: (ctx) => {
+            setErrorMessage(
+              `We couldn’t create your account.${ctx.error.message}`,
+            );
+          }
         });
         if (result.error) {
-          setErrorMessage(
-            `We couldn’t create your account. Try signing in or use another email. ${result.error}`,
-          );
           return;
         }
 
@@ -170,11 +189,14 @@ export function AuthForm({
         const result = await authClient.requestPasswordReset({
           email: parsed.data.email,
           redirectTo: `${window.location.origin}/reset-password`,
+        }, {
+          onError: (ctx) => {
+            setErrorMessage(
+             `${ctx.error.message}`,
+            );
+          }
         });
         if (result.error) {
-          setErrorMessage(
-            "We couldn’t send the reset request. Please try again.",
-          );
           return;
         }
 
@@ -202,6 +224,12 @@ export function AuthForm({
       const result = await authClient.resetPassword({
         newPassword: parsed.data.password,
         token: resetToken,
+      },{
+        onError: (ctx) => {
+          setErrorMessage(
+            `We couldn’t reset your password.${ctx.error.message}`,
+          );
+        }
       });
       if (result.error) {
         setErrorMessage(
@@ -274,11 +302,13 @@ export function AuthForm({
                 <Field
                   autoComplete="tel"
                   id="register-phone"
+                  inputMode="numeric"
                   label="WhatsApp number"
                   name="phone"
+                  maxLength={11}
+                  minLength={11}
+                  pattern="[0-9]{11}"
                   type="tel"
-                  maxLength={24}
-                  minLength={7}
                 />
                 <Field
                   autoComplete="new-password"

@@ -96,9 +96,10 @@ export function SubscriptionDashboard({
             </div>
             <div className="subscription-card__details">
               <p>
-                <span>Plan term</span>
+                <span> Subscription Plan </span>
                 <strong>
-                  {subscription.duration === "monthly" ? "Calendar month" : "Academic session"}
+                  {subscription.planName}
+                  {/* {subscription.duration === "monthly" ? "Calendar month" : "Academic session"} */}
                 </strong>
               </p>
               <p>

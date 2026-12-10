@@ -2,7 +2,9 @@ import { z } from "zod";
 
 const emailSchema = z.string().trim().email().max(254);
 const passwordSchema = z.string().min(8).max(128);
-const phoneSchema = z.string().trim().min(7).max(24);
+const phoneSchema = z
+  .string()
+  .regex(/^\d{11}$/, "Phone number must be exactly 11 digits.");
 const optionalProfileFieldSchema = z.string().trim().max(120).optional();
 
 export const signInSchema = z.object({

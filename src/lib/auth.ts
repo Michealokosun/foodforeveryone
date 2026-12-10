@@ -71,7 +71,9 @@ export const auth = betterAuth({
       phone: {
         type: "string",
         required: true,
-        validator: { input: z.string().trim().min(7).max(24) },
+        validator: {
+          input: z.string().regex(/^\d{11}$/, "Phone number must be exactly 11 digits."),
+        },
       },
       institution: {
         type: "string",

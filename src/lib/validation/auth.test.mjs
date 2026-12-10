@@ -8,7 +8,7 @@ test("registration rejects mismatched passwords", () => {
     email: "ada@example.com",
     password: "student-password",
     confirmPassword: "different-password",
-    phone: "+2348012345678",
+    phone: "08012345678",
   });
 
   assert.equal(result.success, false);
@@ -20,7 +20,7 @@ test("registration accepts an account without institution or department", () => 
     email: "ada@example.com",
     password: "student-password",
     confirmPassword: "student-password",
-    phone: "+2348012345678",
+    phone: "08012345678",
   });
 
   assert.equal(result.success, true);
@@ -29,12 +29,26 @@ test("registration accepts an account without institution or department", () => 
 test("profile accepts blank institution and department", () => {
   const result = profileSchema.safeParse({
     name: "Ada Student",
-    phone: "+2348012345678",
+    phone: "08012345678",
     institution: "",
     department: "",
   });
 
   assert.equal(result.success, true);
+});
+
+test("phone numbers must contain exactly 11 digits", () => {
+  const validProfile = {
+    name: "Ada Student",
+    phone: "08012345678",
+    institution: "",
+    department: "",
+  };
+
+  assert.equal(profileSchema.safeParse(validProfile).success, true);
+  assert.equal(profileSchema.safeParse({ ...validProfile, phone: "8012345678" }).success, false);
+  assert.equal(profileSchema.safeParse({ ...validProfile, phone: "080123456789" }).success, false);
+  assert.equal(profileSchema.safeParse({ ...validProfile, phone: "+2348012345678" }).success, false);
 });
 
 test("address validation accepts a complete delivery address", () => {
