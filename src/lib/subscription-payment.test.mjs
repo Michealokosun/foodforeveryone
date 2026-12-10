@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { confirmVerifiedPayment } from "./subscription-payment.ts";
+import {
+  approveManualPayment,
+  confirmVerifiedPayment,
+} from "./subscription-payment.ts";
 
 function createPendingPayment() {
   return {
     id: "payment-1",
     reference: "sub_test_123",
+    provider: "paystack",
     amountKobo: 400_000,
     currency: "NGN",
     status: "PENDING",
@@ -94,4 +98,45 @@ test("payment with a mismatched amount cannot activate the subscription", async 
 
   assert.equal(store.activations, 0);
   assert.equal(store.payment.subscription.status, "PENDING_PAYMENT");
+});
+
+test("manual payment approval activates once and creates the delivery schedule", async () => {
+  const payment = createPendingPayment();
+  payment.provider = "manual_transfer";
+  payment.reference = "FFE-MANUAL-123";
+  payment.subscription.status = "PENDING_REVIEW";
+  const store = createStore(payment);
+  const input = {
+    reference: payment.reference,
+    store,
+    paymentConfirmedAt: new Date("2026-03-01T12:00:00.000Z"),
+  };
+
+  const result = await approveManualPayment(input);
+
+  assert.equal(result.status, "activated");
+  assert.equal(store.payment.status, "PAID");
+  assert.equal(store.payment.subscription.status, "ACTIVE");
+  assert.equal(store.payment.schedule.deliveryDates.length, 8);
+
+  const duplicate = await approveManualPayment(input);
+  assert.equal(duplicate.status, "already_activated");
+  assert.equal(store.activations, 1);
+});
+
+test("manual approval refuses a payment that is not pending review", async () => {
+  const payment = createPendingPayment();
+  payment.provider = "manual_transfer";
+  payment.subscription.status = "PENDING_PAYMENT";
+  const store = createStore(payment);
+
+  await assert.rejects(
+    approveManualPayment({
+      reference: payment.reference,
+      store,
+      paymentConfirmedAt: new Date("2026-03-01T12:00:00.000Z"),
+    }),
+    { code: "PAYMENT_STATE_CONFLICT" },
+  );
+  assert.equal(store.activations, 0);
 });

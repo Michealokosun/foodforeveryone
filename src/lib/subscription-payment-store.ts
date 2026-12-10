@@ -16,13 +16,14 @@ export const paymentActivationStore: PaymentActivationStore = {
       include: { subscription: true },
     });
 
-    if (!payment || payment.provider !== "paystack") {
+    if (!payment) {
       return null;
     }
 
     return {
       id: payment.id,
       reference: payment.reference,
+      provider: payment.provider,
       amountKobo: payment.amountKobo,
       currency: payment.currency,
       status: payment.status,
@@ -70,7 +71,7 @@ export const paymentActivationStore: PaymentActivationStore = {
       const subscriptionUpdate = await transaction.subscription.updateMany({
         where: {
           id: input.subscriptionId,
-          status: "PENDING_PAYMENT",
+          status: input.pendingSubscriptionStatus,
         },
         data: {
           status: "ACTIVE",

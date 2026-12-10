@@ -14,6 +14,7 @@ enum SubscriptionDuration {
 
 enum SubscriptionStatus {
   PENDING_PAYMENT
+  PENDING_REVIEW
   ACTIVE
   COMPLETED
   EXPIRED

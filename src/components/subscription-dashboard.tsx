@@ -4,6 +4,7 @@ import type { UserRole } from "@/lib/auth-roles";
 
 type DashboardSubscription = {
   id: string;
+  status: "ACTIVE" | "PENDING_REVIEW";
   planName: string;
   duration: "monthly" | "session";
   startDate: Date | null;
@@ -12,6 +13,7 @@ type DashboardSubscription = {
   totalQuantity: number;
   deliveredCount: number;
   nextDelivery: Date | null;
+  paymentReference: string | null;
   deliveryAddressLine1: string;
   deliveryCity: string;
   deliveryState: string;
@@ -59,6 +61,27 @@ export function SubscriptionDashboard({
         </header>
 
         {subscription ? (
+          subscription.status === "PENDING_REVIEW" ? (
+            <section aria-labelledby="pending-subscription-heading" className="subscription-card subscription-card--pending">
+              <div className="subscription-card__topline">
+                <div>
+                  <p className="eyebrow">Payment under review</p>
+                  <h2 id="pending-subscription-heading">{subscription.planName}</h2>
+                </div>
+                <span className="subscription-card__status">Pending review</span>
+              </div>
+              <p className="subscription-card__review-message">
+                We’re checking your transfer. Your plan will become active after approval, and we’ll email you when it’s ready.
+              </p>
+              <div className="subscription-card__details">
+                <p><span>Amount submitted</span><strong>{formatNaira(subscription.amountKobo)}</strong></p>
+                {subscription.paymentReference && (
+                  <p><span>Payment reference</span><strong>{subscription.paymentReference}</strong></p>
+                )}
+                <p><span>Delivery address</span><strong>{subscription.deliveryAddressLine1}, {subscription.deliveryCity}, {subscription.deliveryState}</strong></p>
+              </div>
+            </section>
+          ) : (
           <section aria-labelledby="active-subscription-heading" className="subscription-card">
             <div className="subscription-card__topline">
               <div>
@@ -98,6 +121,7 @@ export function SubscriptionDashboard({
               </p>
             </div>
           </section>
+          )
         ) : (
           <section aria-labelledby="empty-subscription-heading" className="subscription-empty">
             <span aria-hidden="true" className="subscription-empty__icon">🥣</span>

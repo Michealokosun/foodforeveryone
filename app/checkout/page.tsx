@@ -5,11 +5,12 @@ import { CheckoutForm } from "./checkout-form";
 import { requireUser } from "@/lib/auth-guard";
 import { formatNaira, subscriptionPlans } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
+import { getManualPaymentConfig } from "@/lib/manual-payment-config";
 import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Complete your subscription",
-  description: "Choose your delivery schedule and complete secure payment.",
+  description: "Choose your delivery schedule and pay by bank transfer.",
 };
 
 export const instant = false;
@@ -65,6 +66,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
   const amountKobo =
     duration === "monthly" ? plan.monthlyPriceKobo : plan.sessionPriceKobo;
   const planName = `${plan.weeklyQuantity} Moi Moi weekly`;
+  const paymentConfig = getManualPaymentConfig();
 
   return (
     <main className="account-page account-page--dashboard" id="main-content">
@@ -76,7 +78,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
         </p>
           {/* <p className="eyebrow">One more step</p> */}
           <h1>Set up your deliveries</h1>
-          <p>Choose your delivery days, first arrival date, and address before secure payment.</p>
+          <p>Choose your delivery days, first arrival date, and address before bank transfer.</p>
         </header>
         <section className="checkout-card">
           <div className="checkout-card__plan">
@@ -96,6 +98,11 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
             planId={plan.id}
             planName={planName}
             weeklyQuantity={plan.weeklyQuantity}
+            paymentDetails={paymentConfig ? {
+              bankName: paymentConfig.bankName,
+              accountName: paymentConfig.accountName,
+              accountNumber: paymentConfig.accountNumber,
+            } : null}
           />
         </section>
        

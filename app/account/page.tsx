@@ -24,21 +24,42 @@ export default async function AccountPage() {
   const today = new Date(
     `${dateValues.year}-${dateValues.month}-${dateValues.day}T00:00:00.000Z`,
   );
-  const subscription = await prisma.subscription.findFirst({
-    where: {
-      userId: session.user.id,
-      status: "ACTIVE",
-      endDate: { gte: today },
-    },
-    include: {
-      deliveries: {
-        where: { status: "SCHEDULED", scheduledFor: { gte: today } },
-        orderBy: { scheduledFor: "asc" },
-        take: 1,
+  const [activeSubscription, pendingReviewSubscription] = await Promise.all([
+    prisma.subscription.findFirst({
+      where: {
+        userId: session.user.id,
+        status: "ACTIVE",
+        endDate: { gte: today },
       },
-    },
-    orderBy: [{ startDate: "desc" }, { createdAt: "desc" }],
-  });
+      include: {
+        deliveries: {
+          where: { status: "SCHEDULED", scheduledFor: { gte: today } },
+          orderBy: { scheduledFor: "asc" },
+          take: 1,
+        },
+      },
+      orderBy: [{ startDate: "desc" }, { createdAt: "desc" }],
+    }),
+    prisma.subscription.findFirst({
+      where: {
+        userId: session.user.id,
+        status: "PENDING_REVIEW",
+        payments: {
+          some: { provider: "manual_transfer", status: "PENDING" },
+        },
+      },
+      include: {
+        payments: {
+          where: { provider: "manual_transfer", status: "PENDING" },
+          select: { reference: true },
+          take: 1,
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
+  const subscription = activeSubscription ?? pendingReviewSubscription;
+  const isActive = activeSubscription !== null;
 
   return (
     <SubscriptionDashboard
@@ -46,19 +67,21 @@ export default async function AccountPage() {
       role={session.user.role}
       subscription={subscription ? {
         id: subscription.id,
+        status: isActive ? "ACTIVE" : "PENDING_REVIEW",
         planName: subscription.planName,
         duration: subscription.duration,
         startDate: subscription.startDate,
         endDate: subscription.endDate,
         amountKobo: subscription.amountKobo,
         totalQuantity: subscription.totalQuantity,
-        deliveredCount: await prisma.delivery.count({
+        deliveredCount: isActive ? await prisma.delivery.count({
           where: {
             subscriptionId: subscription.id,
             status: "DELIVERED",
           },
-        }),
-        nextDelivery: subscription.deliveries[0]?.scheduledFor ?? null,
+        }) : 0,
+        nextDelivery: activeSubscription?.deliveries[0]?.scheduledFor ?? null,
+        paymentReference: pendingReviewSubscription?.payments[0]?.reference ?? null,
         deliveryAddressLine1: subscription.deliveryAddressLine1,
         deliveryCity: subscription.deliveryCity,
         deliveryState: subscription.deliveryState,
