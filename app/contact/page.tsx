@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { businessContact } from "@/lib/site";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,7 +20,7 @@ export default function ContactPage() {
         </p>
       </section>
       <section className="contact-card">
-        <span aria-hidden="true" className="contact-card__icon">↗</span>
+        <span aria-hidden="true" className="contact-card__icon"><Image src="/icons8-whatsapp-50(1).png" alt="WhatsApp" width={24} height={24} /></span>
         <div>
           <p className="eyebrow">WhatsApp</p>
           <h2>Talk to our team</h2>

@@ -34,7 +34,7 @@ export function PlansExplorer() {
         ))}
       </div>
       <p className="plan-note">
-        Every plan is made fresh and delivered around UNIBEN. Choose your
+        Every plan is made fresh and delivered around BENIN CITY. Choose your
         delivery days when you subscribe.
       </p>
     </>

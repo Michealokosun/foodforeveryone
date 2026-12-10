@@ -28,7 +28,7 @@ export default function PlansPage() {
           </span>
           <p>
             Every plan includes freshly prepared Moi Moi and delivery around
-            UNIBEN. Delivery days are selected during subscription.
+            BENIN CITY. Delivery days are selected during subscription.
           </p>
           <Link href="/how-to-subscribe">How it works →</Link>
         </div>

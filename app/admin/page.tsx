@@ -22,6 +22,23 @@ function formatDeliveryDate(date: Date) {
   }).format(date);
 }
 
+function getWhatsAppNumber(phone: string) {
+  const trimmedPhone = phone.trim();
+  let digits = trimmedPhone.replace(/\D/g, "");
+
+  if (trimmedPhone.startsWith("00")) {
+    digits = digits.slice(2);
+  } else if (!trimmedPhone.startsWith("+")) {
+    if (digits.startsWith("0")) {
+      digits = `234${digits.slice(1)}`;
+    } else if (digits.length === 10) {
+      digits = `234${digits}`;
+    }
+  }
+
+  return /^[1-9]\d{7,14}$/.test(digits) ? digits : null;
+}
+
 export default async function AdminPage() {
   await connection();
   const overview = await getAdminOverview(adminOverviewStore);
@@ -105,25 +122,42 @@ export default async function AdminPage() {
             <p className="admin-empty-note">There are no scheduled deliveries in the next seven days.</p>
           ) : (
             <div className="admin-delivery-list">
-              {upcomingDeliveries.map((delivery) => (
-                <article className="admin-delivery-row" key={delivery.id}>
-                  <div className="admin-delivery-row__date">
-                    <strong>{formatDeliveryDate(delivery.scheduledFor)}</strong>
-                    <span>{delivery.subscription.planName}</span>
-                  </div>
-                  <div>
-                    <strong>{delivery.subscription.user.name}</strong>
-                    <span>{delivery.subscription.user.phone}</span>
-                  </div>
-                  <div className="admin-delivery-row__address">
-                    <span>
-                      {delivery.subscription.deliveryAddressLine1},{" "}
-                      {delivery.subscription.deliveryCity},{" "}
-                      {delivery.subscription.deliveryState}
-                    </span>
-                  </div>
-                </article>
-              ))}
+              {upcomingDeliveries.map((delivery) => {
+                const whatsappNumber = getWhatsAppNumber(delivery.subscription.user.phone);
+
+                return (
+                  <article className="admin-delivery-row" key={delivery.id}>
+                    <div className="admin-delivery-row__date">
+                      <strong>{formatDeliveryDate(delivery.scheduledFor)}</strong>
+                      <span>{delivery.subscription.planName}</span>
+                    </div>
+                    <div>
+                      <strong>{delivery.subscription.user.name}</strong>
+                      <span>{delivery.subscription.user.phone}</span>
+                    </div>
+                    <div className="admin-delivery-row__address">
+                      <span>
+                        {delivery.subscription.deliveryAddressLine1},{" "}
+                        {delivery.subscription.deliveryCity},{" "}
+                        {delivery.subscription.deliveryState}
+                      </span>
+                    </div>
+                    <div className="admin-delivery-contact">
+                      {whatsappNumber ? (
+                        <a
+                          href={`https://wa.me/${whatsappNumber}`}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          Message on WhatsApp
+                        </a>
+                      ) : (
+                        <span>WhatsApp unavailable</span>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>

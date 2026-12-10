@@ -30,7 +30,7 @@ const steps = [
     number: "04",
     title: "Look forward to delivery",
     description:
-      "We will remind you two days before a scheduled delivery. You can confirm it or use one of your two skips per subscription.",
+      "We will remind you a day before a scheduled delivery.",
   },
 ];
 

@@ -32,14 +32,13 @@ export default function AboutPage() {
           <p className="eyebrow">Our little promise</p>
           <h2>Freshly made, hygienically packed, delivered reliably.</h2>
           <p>
-            We are building a simple way for UNIBEN students and staff to
+            We are building a simple way for students and staff to
             subscribe to Moi Moi for the week or the academic session. Pick
             your quantity and delivery days; we&apos;ll take care of the rest
             as the service grows.
           </p>
           <p>
-            Our starting point is the UNIBEN community and nearby delivery
-            locations in Benin City.
+          We deliver to all locations in Benin City.
           </p>
           <Link className="text-link" href="/how-to-subscribe">
             See how subscriptions work <span aria-hidden="true">→</span>

@@ -10,7 +10,7 @@ const questions = [
   {
     question: "Who can subscribe?",
     answer:
-      "The service is initially for all  students and staff, with delivery around  UNIVERSITES and nearby Benin City locations.",
+      "The service is initially for all  students and staff, with delivery around  Benin City environs.",
   },
   {
     question: "What plans are available?",
@@ -22,20 +22,15 @@ const questions = [
     answer:
       "You will choose the available weekdays for your plan during subscription. The number of selected days matches the number of Moi Moi you receive each week.",
   },
-  {
-    question: "Can I skip a delivery?",
-    answer:
-      "You may skip up to two individual deliveries per subscription. We send a reminder two days before a scheduled delivery. The response deadline and how a skipped portion is handled will be clearly explained before checkout opens.",
-  },
+  // {
+  //   question: "Can I skip a delivery?",
+  //   answer:
+  //     "You may skip up to two individual deliveries per subscription. We send a reminder two days before a scheduled delivery. The response deadline and how a skipped portion is handled will be clearly explained before checkout opens.",
+  // },
   {
     question: "How can I pay?",
     answer:
-      "The planned options are online payment and bank transfer. Payment instructions and confirmation will be provided during checkout when subscriptions open.",
-  },
-  {
-    question: "Is online subscription open now?",
-    answer:
-      "The public site is being prepared. Online registration and checkout will be added in a later release. Contact us if you have a question in the meantime.",
+      " We currently support bank transfer. Payment instructions and confirmation will be provided during checkout.",
   },
 ];
 

@@ -48,7 +48,7 @@ export default async function Home() {
             </h1>
             <p className="hero-copy__body">
               Freshly made Moi Moi, delivered to students and staff around
-              UNIBEN. Choose your weekly plan and let us take care of the
+              BENIN CITY. Choose your weekly plan and let us take care of the
               goodness.
             </p>
             <div className="hero-actions">
@@ -66,7 +66,7 @@ export default async function Home() {
             <div className="hero-proof">
               <span><b aria-hidden="true">✓</b> Freshly prepared</span>
               <span><b aria-hidden="true">✓</b> Hygienically packed</span>
-              <span><b aria-hidden="true">✓</b> UNIBEN delivery</span>
+              <span><b aria-hidden="true">✓</b> Within BENIN CITY delivery</span>
             </div>
           </div>
 

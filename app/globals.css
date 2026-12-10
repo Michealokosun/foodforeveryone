@@ -2407,11 +2407,11 @@ a.admin-metric-card:hover {
 
 .admin-delivery-row {
   display: grid;
-  grid-template-columns: minmax(125px, 0.8fr) minmax(130px, 0.8fr) minmax(170px, 1.4fr);
+  grid-template-columns: minmax(120px, 0.8fr) minmax(140px, 1fr) minmax(0, 1.5fr) max-content;
   align-items: center;
   border-top: 1px solid var(--line);
-  padding-top: 12px;
-  gap: 15px;
+  padding: 12px 0;
+  gap: clamp(10px, 1.8vw, 20px);
 }
 
 .admin-delivery-row > div {
@@ -2420,7 +2420,27 @@ a.admin-metric-card:hover {
   gap: 3px;
 }
 
+.admin-delivery-row .admin-delivery-contact a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--orange);
+  color: var(--white);
+  font-size: 0.75rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.admin-delivery-row .admin-delivery-contact a:hover {
+  background-color: var(--orange-dark);
+}
+
 .admin-delivery-row strong {
+  overflow-wrap: anywhere;
   color: var(--ink);
   font-size: 0.82rem;
 }
@@ -2879,8 +2899,18 @@ a.admin-metric-card:hover {
   }
 
   .admin-delivery-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px 14px;
+  }
+
+  .admin-delivery-row__address,
+  .admin-delivery-contact {
+    grid-column: 1 / -1;
+  }
+
+  .admin-delivery-contact a {
+    width: 100%;
   }
 
   .admin-quick-links {
@@ -3391,6 +3421,22 @@ a.admin-metric-card:hover {
 
   .account-card {
     padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-delivery-row {
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .admin-delivery-row__address,
+  .admin-delivery-contact {
+    grid-column: auto;
   }
 }
 

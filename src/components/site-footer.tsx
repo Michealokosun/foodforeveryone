@@ -22,7 +22,7 @@ export function SiteFooter() {
               <span>Good food. Better days.</span>
             </span>
           </Link>
-          <p>Freshly made Moi Moi, delivered with care around your UNiversity.</p>
+          <p>Freshly made Moi Moi, delivered with care around BENIN CITY.</p>
         </div>
 
         <div className="footer-links">
@@ -44,7 +44,7 @@ export function SiteFooter() {
       </div>
       <div className="site-footer__bottom">
         <span>© Food For Everyone</span>
-        <span>Fresh · Hygienic · Made for UNIBEN</span>
+        <span>Fresh · Hygienic · Made for BENIN CITY</span>
       </div>
     </footer>
   );
