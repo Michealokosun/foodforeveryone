@@ -90,6 +90,7 @@ export async function sendSubscriptionActivatedEmail(
         from: dependencies.from,
         to: [input.email],
         subject: "Your Food For Everyone subscription is active",
+        
         text: [
           `Hello ${input.name},`,
           "",
