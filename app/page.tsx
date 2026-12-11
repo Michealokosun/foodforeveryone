@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlanCard } from "@/components/plan-card";
 import { subscriptionPlans } from "@/lib/plans";
-import { requireUser } from "@/lib/auth-guard";
+import { getCurrentSession } from "@/lib/auth-guard";
 
 const benefits = [
   {
@@ -31,7 +31,7 @@ const planImages: Record<string, string> = {
 export const instant = false;
 
 export default async function Home() {
-  const session = await requireUser()
+  const session = await getCurrentSession();
   return (
     <main id="main-content">
       <section className="hero-section">
